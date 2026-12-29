@@ -22,14 +22,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
 
       - name: Extract mod source archive
         run: |
           mkdir -p extracted
           unzip -q HIM_bloodmoon_fixed_source.zip -d extracted
           echo "Archive extracted. Project files:"
-          find extracted -maxdepth 4 \( -name gradlew -o -name build.gradle -o -name build.gradle.kts -o -name pom.xml \) -print
+          find extracted -maxdepth 5 \( -name gradlew -o -name build.gradle -o -name build.gradle.kts -o -name pom.xml \) -print
 
       - name: Build with Gradle
         shell: bash
